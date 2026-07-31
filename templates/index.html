@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Buddy Chat</title>
+    <!-- ດຶງ Font Noto Sans Lao -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ເຊື່ອມຕໍ່ CSS ຈາກໂຟນເດີ static ຜ່ານ Flask url_for -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- ໃບໂຄເວີ້ (Cover Page) -->
+    <div id="cover-page">
+        <div class="cover-container">
+            <div class="phone-status-bar">
+                <span>🌿 AI Buddy</span>
+                <span class="battery-status">🔋 ກຳລັງໂຫຼດ...</span>
+            </div>
+            <div class="cover-header">ຍິນດີຕ້ອນຮັບສູ່ລະບົບສົນທະນາ</div>
+            <div class="cover-body">
+                <div class="cover-title-block">
+                    <span class="cover-clover">🍀🍀</span>
+                    <div class="cover-welcome">ສະບາຍດີ!</div>
+                    <div class="cover-subtitle">AI Buddy - ຜູ້ຊ່ວຍສ່ວນຕົວຂອງທ່ານ</div>
+                    <div class="cover-desc">
+                        ຍິນດີໃຫ້ບໍລິການ! ຂ້ອຍແມ່ນ AI Buddy ພ້ອມທີ່ຈະເປັນເພື່ອນສົນທະນາ, ໃຫ້ຄຳປຶກສາ ແລະ ຊ່ວຍເຫຼືອ ທ່ານໃນທຸກໆເລື່ອງຢ່າງເປັນກັນເອງ.
+                    </div>
+                </div>
+                <button class="enter-chat-btn" onclick="startChat()">ເລີ່ມສົນທະນາກັບ AI</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ໜ້າແຊັດ (Chat Container) -->
+    <div class="chat-container" id="main-chat">
+        <div class="phone-status-bar">
+            <!-- ປ່ຽນຈຸດນີ້ເປັນປຸ່ມລູກສອນກັບຄືນ -->
+            <span class="back-btn" onclick="goBackToCover()" title="ກັບຄືນ" style="cursor: pointer;">⬅ ກັບຄືນ</span>
+            <span class="battery-status">🔋 ກຳລັງໂຫຼດ...</span>
+        </div>
+        
+        <div class="chat-header">🍀 AI Buddy ໝູ່ລົມຄູ່ໃຈ</div>
+        <div id="chat-box">
+             <div class="message ai"><b>AI Buddy:</b> ສະບາຍດີ! ຍິນດີຕ້ອນຮັບສູ່ AI Buddy Chat. ມີຫຍັງໃຫ້ຂ້ອຍຊ່ວຍເຫຼືອໃນມື້ນີ້ບໍ?</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="user-input" placeholder="ພິມຂໍ້ຄວາມຂອງທ່ານ..." onkeypress="handleKey(event)">
+            <button onclick="sendMessage()">ສົ່ງ</button>
+        </div>
+    </div>
+
+    <!-- ເຊື່ອມຕໍ່ JavaScript ຈາກໂຟນເດີ static ຜ່ານ Flask url_for -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
